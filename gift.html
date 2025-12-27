@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎁 هدية سرية</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      direction: rtl;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+    h1 { margin-bottom: 10px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #ff6f91;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #ff4f78; }
+    .error { color: red; display: none; margin-top: 10px; }
+    .countdown { display: none; font-size: 22px; margin-top: 15px; }
+    .gift { display: none; margin-top: 20px; }
+    .gift img, .gift video {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+    .message {
+      font-size: 18px;
+      color: #d6336c;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🎁 هدية خاصة</h1>
+  <p>اكتب كلمة السر لفتح الهدية</p>
+  <input type="password" id="password" placeholder="كلمة السر" />
+  <button onclick="checkPassword()">فتح الهدية</button>
+
+  <div class="error" id="error">❌ كلمة السر غير صحيحة</div>
+
+  <div class="countdown" id="countdown">⏳ جاري الفتح خلال <span id="time">5</span> ثواني</div>
+
+  <div class="gift" id="gift">
+    <!-- صورة هدية -->
+    <img src="gift.jpg" alt="هدية خاصة">
+
+    <!-- فيديو (اختياري) -->
+    <!--
+    <video controls>
+      <source src="gift.mp4" type="video/mp4">
+    </video>
+    -->
+
+    <div class="message">
+      💖 حسناء 💖<br><br>
+      حبيبتي حسناء،<br>
+      مش عارف أبدأ منين، بس أكيد عارف إن وجودك في حياتي فرّق معايا في كل حاجة ❤️<br>
+      من يوم ما دخلتي حياتي وأنا حاسس إن الدنيا بقت أهدى، وأجمل، وليها طعم تاني خالص ✨<br><br>
+      ضحكتك بتدخل قلبي من غير استئذان، وكلامك دايمًا بيطمني حتى لو اليوم كله كان تقيل 🤍<br>
+      لما بتتكلمي بحس إن كل حاجة وحشة بتبعد، وإن الدنيا مهما صعبت وجودك بيخلّيها أهون 🌸<br><br>
+      حبيت أعمل لك الهدية دي عشان أقولك إنك مش شخص عادي في حياتي،<br>
+      إنتِ أقرب واحدة لقلبي، وأغلى إحساس عشته، وأجمل صدفة حصلتلي 💌<br><br>
+      بحبك مش بس عشان جمالك،<br>
+      بحبك عشان قلبك، وعشان روحك، وعشان كل تفصيلة صغيرة فيكِ ❤️<br>
+      بحبك عشان بتفهميني من غير كلام، وبتحسي بيا من نظرة 🌹<br><br>
+      يا رب أفضل جنبك دايمًا،<br>
+      وأفضل سبب صغير في ابتسامتك،<br>
+      وأفضل أقولك كل يوم إنك نعمة في حياتي 🤍<br><br>
+      بحبك يا حسناء…<br>
+      حب حقيقي، من قلبي ليكِ 💞
+    </div>
+  </div>
+</div>
+
+<script>
+  const correctPassword = "1102005"; // غير كلمة السر هنا
+  let counter = 5;
+
+  function checkPassword() {
+    const input = document.getElementById("password").value;
+    const error = document.getElementById("error");
+    const countdown = document.getElementById("countdown");
+
+    if (input === correctPassword) {
+      error.style.display = "none";
+      countdown.style.display = "block";
+      startCountdown();
+    } else {
+      error.style.display = "block";
+    }
+  }
+
+  function startCountdown() {
+    const timeEl = document.getElementById("time");
+    const gift = document.getElementById("gift");
+    const countdown = document.getElementById("countdown");
+
+    const interval = setInterval(() => {
+      counter--;
+      timeEl.textContent = counter;
+
+      if (counter === 0) {
+        clearInterval(interval);
+        countdown.style.display = "none";
+        gift.style.display = "block";
+      }
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
